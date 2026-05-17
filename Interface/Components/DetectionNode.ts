@@ -20,7 +20,7 @@ export function renderDetectionPanel(props, { panX, panY }) {
     { style: { transform: `translate(${x + panX}px, ${y + panY}px)` }, class: { selected }, dataset: { uuid } },
     [
       div('.detection-view', 'hide-me peter'), // position this absolute, kthanks
-      img('.detection-img', { attrs: { src: '../frame.jpg' } }),
+      img('.detection-img', { attrs: { src: 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==' } }),
       div('.labeled-select.detection-parameter', [
         span('.select-label', 'CAMERA'),
         select(

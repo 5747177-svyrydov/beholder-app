@@ -78,6 +78,7 @@
   const detectedProducer = {
     start: function(listener) {
       let prevMarkerTime = Date.now();
+      let stdoutBuffer = "";
 
       const updateMarkers = (detectedMarkers) => {
         const currTime = Date.now();
@@ -102,23 +103,35 @@
       }
 
       detectThread.stdout.on('data', (rawData) => {
-        // if (rawData.toString()[0] !== '{') return; // bail on nonsense messages
+        stdoutBuffer += rawData.toString();
+        let newlineIndex;
+        let needsNextFrame = false;
 
-        // sometimes the message is bad and doubled, we drop them for now
-        try {
-          const data = JSON.parse(rawData);
+        while ((newlineIndex = stdoutBuffer.indexOf('\n')) !== -1) {
+          const line = stdoutBuffer.substring(0, newlineIndex).trim();
+          stdoutBuffer = stdoutBuffer.substring(newlineIndex + 1);
 
-          if (document.querySelector('.detection-img') && data.type === 'img-done') document.querySelector('.detection-img').src = `${detectImgPath}${Date.now()}`;
-          if (data.markers) {
-            updateMarkers(data.markers);
-            requestAnimationFrame(detectionLoop);
+          if (!line || line[0] !== '{') {
+            continue; // ignore empty lines and non-JSON output (e.g. OpenCV info)
           }
-        } catch (error) {
-          console.log(error, rawData.toString());
-          // THIS PROBABLY HAPPENED BC TWO MESSAGES AT THE SAME TIME
-          // below gets a new array, right now we just drop the frame
-          // const regex = /\n/g;
-          // console.log(rawData.toString().split(regex));
+
+          try {
+            const data = JSON.parse(line);
+
+            if (document.querySelector('.detection-img') && data.type === 'img-done') {
+                document.querySelector('.detection-img').src = `${detectImgPath}${Date.now()}`;
+            }
+            if (data.markers) {
+              updateMarkers(data.markers);
+              needsNextFrame = true;
+            }
+          } catch (error) {
+            console.log("JSON parse error:", error, "Line:", line);
+            needsNextFrame = true;
+          }
+        }
+        
+        if (needsNextFrame) {
           requestAnimationFrame(detectionLoop);
         }
       });
