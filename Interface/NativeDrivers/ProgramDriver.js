@@ -20,6 +20,10 @@ let dt = 0;
 function pressKey(key) {
   if (!keyboardEnabled || !keyThread) return;
   const hex = getKeyCode(key);
+  if (!hex) {
+    console.warn(`ProgramDriver: unknown key "${key}", skipping press.`);
+    return;
+  }
   keyThread.stdin.cork();
   keyThread.stdin.write(`P:${hex}\r\n`);
   keyThread.stdin.uncork();
@@ -28,6 +32,10 @@ function pressKey(key) {
 function releaseKey(key) {
   if (!keyboardEnabled || !keyThread) return;
   const hex = getKeyCode(key);
+  if (!hex) {
+    console.warn(`ProgramDriver: unknown key "${key}", skipping release.`);
+    return;
+  }
   keyThread.stdin.cork();
   keyThread.stdin.write(`R:${hex}\r\n`);
   keyThread.stdin.uncork();
@@ -318,6 +326,7 @@ function ProgramDriver(programGraph$) {
 }
 
   window.ProgramDriver = ProgramDriver;
+  window.runProgram = runProgram;
 }
 })();
 

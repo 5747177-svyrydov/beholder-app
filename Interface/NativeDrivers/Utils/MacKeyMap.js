@@ -57,9 +57,13 @@ function getKeyCode(key) {
     case 'DELETE': return '33';
     case 'ESC': return '35';
 
+    case 'LEFT':
     case '←': return '7B';
+    case 'RIGHT':
     case '→': return '7C';
+    case 'DOWN':
     case '↓': return '7D';
+    case 'UP':
     case '↑': return '7E';
   }
 }

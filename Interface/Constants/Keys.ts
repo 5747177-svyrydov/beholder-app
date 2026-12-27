@@ -36,12 +36,12 @@ export const KEY_MAPPINGS = [
   { key: '7', text: '7' },
   { key: '8', text: '8' },
   { key: '9', text: '9' },
-  
+
   { key: 'SPACE', text: 'SPACE' },
-  { key: '↑', text: '↑' },
-  { key: '↓', text: '↓' },
-  { key: '←', text: '←' },
-  { key: '→', text: '→' },
+  { key: 'UP', text: '↑' },
+  { key: 'DOWN', text: '↓' },
+  { key: 'LEFT', text: '←' },
+  { key: 'RIGHT', text: '→' },
 
   // Missing: ESC, ENTER, SHIFT, CMD/CTRL, ALT, TAB, DELETE/BACKSPACE
 ];

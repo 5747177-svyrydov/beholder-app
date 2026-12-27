@@ -98,7 +98,7 @@
         });
 
         markers.forEach((m) => m.updatePresence(dt));
-        // runProgram(markers, dt); // Закомментировано, так как функция не определена
+        if (window.runProgram) window.runProgram(markers, dt);
         listener.next(markers);
       }
 

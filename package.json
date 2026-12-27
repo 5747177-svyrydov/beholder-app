@@ -6,7 +6,7 @@
   "scripts": {
     "build": "esbuild ./Interface/index.ts --bundle --tsconfig=tsconfig.json --sourcemap --outfile=build/bundle.js",
     "dev": "esbuild ./Interface/index.ts --watch --bundle --tsconfig=tsconfig.json --sourcemap --outfile=build/bundle.js",
-    "start": "electron ./main.js",
+    "start": "npm run build && electron ./main.js",
     "rebuild": "electron-rebuild",
     "pack": "electron-builder --dir",
     "package": "npm run build && electron-builder"
